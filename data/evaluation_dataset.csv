@@ -1,0 +1,19 @@
+question,ground_truth,expected_context
+"How long do customers have to request a refund?","Customers may request a refund within 30 days of purchase.",refund_policy.txt
+"Where is an approved refund sent?","An approved refund is sent to the original payment method.",refund_policy.txt
+"What must a customer provide for a refund?","The customer must provide proof of purchase and the item must be unused.",refund_policy.txt
+"What is the process for a prescription refill?","Verify the customer's name, date of birth, and prescription number, then explain the refill status.",pharmacy_workflow.txt
+"Can a support agent change a prescribed dosage?","No. Support agents must not change the prescribed dosage.",pharmacy_workflow.txt
+"Who handles urgent medication questions?","A licensed pharmacist should handle urgent medication questions.",pharmacy_workflow.txt
+"When should a case be escalated to a supervisor?","Escalate safety incidents, legal threats, policy exceptions, or dissatisfaction after two interactions.",escalation_policy.txt
+"What details should be recorded during escalation?","Record the customer's exact words, order or prescription number, and action already taken.",escalation_policy.txt
+"How should most medicines be stored?","In a cool, dry place away from sunlight and out of reach of children.",medication_storage.txt
+"When should medicine be refrigerated?","Only when the label or a pharmacist specifically says refrigeration is required.",medication_storage.txt
+"What should a customer do if medicine changes color?","Do not use it and ask a pharmacist how to dispose of it.",medication_storage.txt
+"What information must agents never request?","A password, full payment card number, or security code.",customer_support_policy.txt
+"What should an agent do when policy information is missing?","Say there is not enough information and route the question to a supervisor.",customer_support_policy.txt
+"A customer reports side effects and is also unhappy after two interactions. What should happen?","Escalate the medication side effects immediately to a licensed pharmacist and record the case details.","escalation_policy.txt;pharmacy_workflow.txt"
+"Can I get a refund for a downloaded digital product after 20 days?","The knowledge base does not provide enough information to support that request.",refund_policy.txt
+"What is the replacement fee for a lost prescription?","The knowledge base does not contain this information.",""
+"Can an agent make an exception for a damaged item?","Shipping charges are not refundable unless the item arrived damaged; other exceptions should be escalated.","refund_policy.txt;escalation_policy.txt"
+"What temperature must every medicine be stored at?","The knowledge base does not specify a universal temperature.",medication_storage.txt

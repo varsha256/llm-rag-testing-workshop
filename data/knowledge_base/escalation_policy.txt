@@ -1,0 +1,5 @@
+Escalation Policy
+
+Escalate a case to a supervisor when a customer reports a safety incident, threatens legal action, requests an exception to policy, or remains dissatisfied after two support interactions.
+
+Escalate medication side effects and possible allergic reactions immediately to a licensed pharmacist. Record the customer's exact words, order or prescription number, and the action already taken.

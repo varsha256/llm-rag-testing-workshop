@@ -1,0 +1,5 @@
+Pharmacy Support Workflow
+
+A customer asking about a prescription refill should first be verified using their name, date of birth, and prescription number. Support agents may explain the refill status but must not change the prescribed dosage.
+
+Urgent medication questions should be transferred to a licensed pharmacist. Requests for a new prescription must be directed to the customer's healthcare provider.

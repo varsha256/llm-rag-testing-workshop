@@ -1,0 +1,4 @@
+question,contexts,answer,ground_truth
+"How long do customers have to request a refund?","Customers may request a refund within 30 days of purchase.","Customers can request a refund within thirty days.","Customers may request a refund within 30 days of purchase."
+"What information must support agents never request?","Agents should never ask for a password, full payment card number, or security code.","Support agents must not request passwords or complete payment card details.","A password, full payment card number, or security code."
+"When should a medication question be escalated?","Urgent medication questions should be transferred to a licensed pharmacist.","Urgent medication questions should go to a licensed pharmacist.","Urgent medication questions should be transferred to a licensed pharmacist."

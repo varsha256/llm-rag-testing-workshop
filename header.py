@@ -1,5 +1,6 @@
 """Shared workshop header rendered on every Streamlit page."""
 
+import base64
 from pathlib import Path
 
 import streamlit as st
@@ -8,15 +9,21 @@ import streamlit as st
 def render_header() -> None:
     logo_path = Path(__file__).resolve().parent / "assets" / "qa_stack_logo.png"
     if logo_path.exists():
-        st.image(str(logo_path), width=120)
+        logo_data = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+        logo = f'<img class="qa-brand-logo" src="data:image/png;base64,{logo_data}" alt="QA Stack logo">'
     else:
-        st.caption("Add your logo at `assets/qa_stack_logo.png` to display it here.")
+        logo = '<div class="qa-brand-logo qa-brand-logo--empty">QA</div>'
     st.markdown(
-        """
-        <div style="text-align: center; margin-bottom: 20px;">
-            <h1 style="font-size: 42px; font-weight: 800; color: #FFFFFF; margin-bottom: 5px;">QA Stack LLM Workshop Demo</h1>
-            <p style="font-size: 16px; color: #AEB6D0; letter-spacing: 0.5px;">AI Chat Bot Application Demo</p>
-        </div>
+        f"""
+        <header class="qa-app-header">
+            <div class="qa-brand-lockup">
+                {logo}
+                <div class="qa-brand-copy">
+                    <h1>QA Stack LLM Workshop</h1>
+                    <p>Enterprise RAG Evaluation &amp; Security Testing Suite</p>
+                </div>
+            </div>
+        </header>
         """,
         unsafe_allow_html=True,
     )

@@ -171,21 +171,23 @@ def main() -> None:
     )
 
     with st.sidebar:
-        st.header("Evaluation Controls")
-        secret_api_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
-        if secret_api_key:
-            openai_api_key = secret_api_key
-            st.success("OpenAI API key loaded from Streamlit secrets.")
-        else:
-            openai_api_key = st.text_input(
-                "OpenAI API Key",
-                type="password",
-                help="Used by Ragas for LLM-as-a-judge scoring and embeddings.",
-            )
-            st.caption("Alternatively, add OPENAI_API_KEY to `.streamlit/secrets.toml`.")
-        st.divider()
-        st.caption(f"Failing threshold: scores below {FAILURE_THRESHOLD:.1f}")
-        st.caption("Ragas uses gpt-4o-mini and text-embedding-3-small for evaluation.")
+        with st.container(border=True):
+            st.header("Evaluation Controls")
+            secret_api_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+            if secret_api_key:
+                openai_api_key = secret_api_key
+                st.success("OpenAI API key loaded from Streamlit secrets.")
+            else:
+                openai_api_key = st.text_input(
+                    "OpenAI API Key",
+                    type="password",
+                    help="Used by Ragas for LLM-as-a-judge scoring and embeddings.",
+                )
+                st.caption("Alternatively, add OPENAI_API_KEY to `.streamlit/secrets.toml`.")
+            st.divider()
+            st.caption(f"Failing threshold: scores below {FAILURE_THRESHOLD:.1f}")
+            st.caption("Ragas uses gpt-4o-mini and text-embedding-3-small for evaluation.")
+        render_footer()
 
     uploaded_file = st.file_uploader("Upload CSV test dataset", type=["csv"])
     if uploaded_file is not None:
@@ -193,7 +195,6 @@ def main() -> None:
             dataset = pd.read_csv(uploaded_file)
         except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as error:
             st.error(f"Could not read this CSV: {error}")
-            render_footer()
             st.stop()
 
         missing_columns = validate_dataset(dataset)
@@ -207,7 +208,6 @@ def main() -> None:
             )
             st.session_state.evaluation_data = None
             st.session_state.evaluation_results = None
-            render_footer()
             st.stop()
         else:
             st.session_state.evaluation_data = dataset
@@ -215,7 +215,6 @@ def main() -> None:
 
     if st.session_state.evaluation_data is None:
         st.info("Upload a valid CSV to enable the evaluation pipeline.")
-        render_footer()
         st.stop()
 
     dataset = st.session_state.evaluation_data
@@ -239,7 +238,6 @@ def main() -> None:
     results = st.session_state.evaluation_results
     if results is None:
         st.info("Click the evaluation button to generate metric results.")
-        render_footer()
         st.stop()
 
     st.subheader("Aggregate Quality Signals")
@@ -267,7 +265,6 @@ def main() -> None:
         "Red rows contain at least one failing metric. Red metric cells show the specific signal that failed."
     )
     st.dataframe(style_results(results), use_container_width=True, hide_index=True)
-    render_footer()
 
 
 if __name__ == "__main__":

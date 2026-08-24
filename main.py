@@ -8,7 +8,7 @@ from theme import render_dark_theme
 
 
 st.set_page_config(
-    page_title="LLM Testing Workshop",
+    page_title="QA Stack LLM Workshop",
     page_icon="🧪",
     layout="wide",
     initial_sidebar_state="expanded",
